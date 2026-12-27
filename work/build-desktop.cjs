@@ -1,0 +1,10 @@
+const fs=require('fs'),cp=require('child_process'),path=require('path');
+let html=fs.readFileSync('outputs/JPEGメタデータ編集.html','utf8');const adapter=fs.readFileSync('work/desktop-adapter.js','utf8');
+html=html.replace('</html>',()=>'<script>'+adapter+'</script></html>');fs.writeFileSync('work/desktop-editor.html',html);
+const sdk='work/webview2-sdk',core=sdk+'/lib/net45/Microsoft.Web.WebView2.Core.dll',forms=sdk+'/lib/net45/Microsoft.Web.WebView2.WinForms.dll';
+const compiler='C:/Windows/Microsoft.NET/Framework64/v4.0.30319/csc.exe';
+const fx='C:/Windows/Microsoft.NET/Framework64/v4.0.30319';
+const winmd='C:/Windows/System32/WinMetadata';
+const args=['/nologo','/utf8output','/codepage:65001','/target:winexe','/platform:x64','/optimize+','/out:outputs/写真メタデータ編集.exe','/r:System.dll','/r:System.Core.dll','/r:System.Drawing.dll','/r:System.Windows.Forms.dll','/r:System.Web.Extensions.dll','/r:'+fx+'/System.Runtime.dll','/r:'+fx+'/System.Runtime.InteropServices.WindowsRuntime.dll','/r:'+winmd+'/Windows.Foundation.winmd','/r:'+winmd+'/Windows.Storage.winmd','/r:'+winmd+'/Windows.Graphics.winmd','/r:'+core,'/r:'+forms,'/resource:'+core+',Microsoft.Web.WebView2.Core.dll','/resource:'+forms+',Microsoft.Web.WebView2.WinForms.dll','/resource:'+sdk+'/runtimes/win-x64/native/WebView2Loader.dll,WebView2Loader.dll','/resource:work/desktop-editor.html,editor.html','/resource:work/desktop-selftest.js,selftest.js','/resource:'+sdk+'/LICENSE.txt,LICENSE.txt','/resource:'+sdk+'/NOTICE.txt,NOTICE.txt','work/PhotoMetadataDesktop.cs'];
+const windowsArgs=args.map(a=>a.replaceAll('/', '\\')).map(a=>a.startsWith('\\')?'/'+a.slice(1):a);
+const r=cp.spawnSync(compiler,windowsArgs,{encoding:'utf8',windowsHide:true});process.stdout.write(r.stdout||'');process.stderr.write(r.stderr||'');if(r.status!==0)process.exit(r.status||1);console.log('Single-file desktop EXE built.');
