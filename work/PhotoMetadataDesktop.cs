@@ -59,6 +59,7 @@ sealed class EditorForm:Form {
     const string Origin="https://photo-editor.local/";
     public EditorForm(){
         Text="写真メタデータ編集";Size=new Size(1440,1000);MinimumSize=new Size(920,680);StartPosition=FormStartPosition.CenterScreen;
+        try{var appIcon=System.Drawing.Icon.ExtractAssociatedIcon(Application.ExecutablePath);if(appIcon!=null)Icon=appIcon;}catch{}
         if(Program.TestRoot!=null){ShowInTaskbar=false;Opacity=0;}
         web=new WebView2{Dock=DockStyle.Fill,DefaultBackgroundColor=Color.FromArgb(245,247,243)};Controls.Add(web);
         Shown+=async(s,e)=>{try{await Initialize();}catch(Exception error){Fail(error.ToString());}};

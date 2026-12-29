@@ -17,7 +17,8 @@
 - `outputs\photo-timestamp.ps1` / `start.cmd` / `editor-server.ps1` / `編集ツールを開く.cmd`：補助ツール一式
 - `work\PhotoMetadataDesktop.cs`：EXE 用 Windows ホストのソース（WinRT 変換＋生 EXIF 移植＋未導入PC向け内蔵デコーダー連携）
 - `work\desktop-adapter.js`：アプリ版用のファイル保存・日時変更・HEIC変換フォールバック・進捗付き一括変換・未保存確認アダプター
-- `work\build-desktop.cjs` / `work\build-desktop.py`：EXE ビルドスクリプト（Node.js 版／Python 版。`index.html` 同期も実施）
+- `work\app-icon.ico`：専用アプリアイコン（256/64/48/32/24/16px マルチサイズ・透過 PNG＋32bit DIB）
+- `work\build-desktop.cjs` / `work\build-desktop.py`：EXE ビルドスクリプト（Node.js 版／Python 版。`/win32icon` 埋め込み・`index.html` 同期も実施）
 - `work\test-desktop.cjs` / `work\test-desktop.py` / `work\desktop-selftest.js`：EXE セルフテスト（HEIC 変換・一括変換テスト対応）
 - `work\test-measurement-fix.cjs` / `work\test-via-cdp.cjs`：写管屋互換（施工管理値 XMP）検証テスト
 
@@ -37,7 +38,8 @@
 - HEIC（ISOBMFF）内の生 EXIF バイナリをそのまま抽出して変換後 JPEG へ移植する処理（JS・C# 両方）を追加し、回転後の向きに合わせて Orientation (`0x0112`) を `1` へ、寸法 (`0xA002` / `0xA003`) を実画素サイズへ正規化するようにした。
 - ブラウザ版（GitHub Pages の `index.html` およびローカルの `outputs\JPEGメタデータ編集.html`）でも `./vendor/libheif/libheif-bundle.js` を動的読み込みして「写真取込（1枚変換）」および「画素数・変換タブの複数枚一括変換（個別JPEG保存・ZIPまとめて保存）」ができるようにし、HEIC ドロップ中のプレビュー枠表示も「JPEGへ変換しています…」に改善した。
 - 「このアプリについて」ダイアログに `libheif-js` 1.23.7（LGPL-3.0）のライセンス・ソース案内を追記した。
-- Node.js 未導入PCでもビルド・テストできるよう `work\build-desktop.py`・`work\test-desktop.py` を追加し、`outputs\写真メタデータ編集.exe` を再ビルド（約 2.96 MB）した。
+- 専用アプリアイコン（深緑スクワークル×光学カメラレンズ×シャンパンゴールドアクセント）を作成し、EXE の実行ファイルアイコン・ウィンドウ／タスクバーアイコン（`work\app-icon.ico`）および HTML 版のファビコン（`<link rel="icon">`）に組み込んだ。
+- Node.js 未導入PCでもビルド・テストできるよう `work\build-desktop.py`・`work\test-desktop.py` を追加し、`outputs\写真メタデータ編集.exe` を再ビルド（約 3.10 MB）した。
 - 自宅PC（HEVC 拡張機能未導入）で、iPhone 11 Pro 実機撮影の EXIF 付き HEIC サンプルを用い、以下すべての実機テストで PASS を確認した：
   - EXE 版（WebView2 セルフテスト）：1枚変換・一括変換・縦位置表示（3024×4032）・EXIF 全項目引き継ぎ・ファイル更新日時の撮影日時同期（ミリ秒含む）
   - HTML 版（Edge ヘッドレス実機テスト・ローカル HTTP および `file://` 直接開きの両方）：1枚変換・複数枚一括変換・EXIF 引き継ぎ・ZIP 生成

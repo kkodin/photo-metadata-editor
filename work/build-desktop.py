@@ -37,6 +37,7 @@ args = [
     '/target:winexe',
     '/platform:x64',
     '/optimize+',
+    r'/win32icon:work\app-icon.ico',
     r'/out:outputs\写真メタデータ編集.exe',
     '/r:System.dll',
     '/r:System.Core.dll',
