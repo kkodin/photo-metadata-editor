@@ -1,0 +1,10 @@
+libheif-js 1.23.7 (libheif-wasm/libheif-bundle.js)
+License: GNU Lesser General Public License v3.0 (LGPL-3.0)
+
+Upstream source repositories:
+- libheif-js: https://github.com/catdad-experiments/libheif-js
+- libheif: https://github.com/strukturag/libheif
+
+This library is dynamically loaded as a separate file (vendor/libheif/libheif-bundle.js)
+for decoding HEIF / HEIC images locally without transmitting photos externally.
+See LICENSE.txt in this directory for the full license text.
