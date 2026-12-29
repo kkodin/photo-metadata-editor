@@ -35,17 +35,19 @@
 - 自宅PC（HEIF / HEVC 拡張機能未導入環境）で HEIC ドロップ時に `0xC00D5212` エラーが出る問題を解消するため、`libheif-js` 1.23.7（WASM 版・LGPL-3.0）を `vendor\libheif\` に配置し、`outputs\写真メタデータ編集.exe` へ内蔵した。
 - EXE 版の「写真取込（1枚変換）」および「画素数・変換タブの一括変換」を、OS 標準（WinRT）→ 内蔵 `libheif` デコーダーへ自動フォールバックするハイブリッド構成に改修した（一括変換は 1 件ごとの進捗表示にも対応）。
 - HEIC（ISOBMFF）内の生 EXIF バイナリをそのまま抽出して変換後 JPEG へ移植する処理（JS・C# 両方）を追加し、回転後の向きに合わせて Orientation (`0x0112`) を `1` へ、寸法 (`0xA002` / `0xA003`) を実画素サイズへ正規化するようにした。
-- ブラウザ版（GitHub Pages の `index.html`）でも `./vendor/libheif/libheif-bundle.js` を動的読み込みして HEIC 変換できるようにし、HEIC ドロップ中のプレビュー枠表示も「JPEGへ変換しています…」に改善した。
+- ブラウザ版（GitHub Pages の `index.html` およびローカルの `outputs\JPEGメタデータ編集.html`）でも `./vendor/libheif/libheif-bundle.js` を動的読み込みして「写真取込（1枚変換）」および「画素数・変換タブの複数枚一括変換（個別JPEG保存・ZIPまとめて保存）」ができるようにし、HEIC ドロップ中のプレビュー枠表示も「JPEGへ変換しています…」に改善した。
 - 「このアプリについて」ダイアログに `libheif-js` 1.23.7（LGPL-3.0）のライセンス・ソース案内を追記した。
-- Node.js 未導入PCでもビルド・テストできるよう `work\build-desktop.py`・`work\test-desktop.py` を追加し、`outputs\写真メタデータ編集.exe` を再ビルド（約 2.95 MB）した。
-- 自宅PC（HEVC 拡張機能未導入）で、iPhone 11 Pro 実機撮影の EXIF 付き HEIC サンプルを用いた EXE セルフテストを実施し、1枚変換・一括変換・縦位置表示・EXIF 全項目引き継ぎ・ファイル更新日時の撮影日時同期（ミリ秒含む）まで PASS を確認した。
+- Node.js 未導入PCでもビルド・テストできるよう `work\build-desktop.py`・`work\test-desktop.py` を追加し、`outputs\写真メタデータ編集.exe` を再ビルド（約 2.96 MB）した。
+- 自宅PC（HEVC 拡張機能未導入）で、iPhone 11 Pro 実機撮影の EXIF 付き HEIC サンプルを用い、以下すべての実機テストで PASS を確認した：
+  - EXE 版（WebView2 セルフテスト）：1枚変換・一括変換・縦位置表示（3024×4032）・EXIF 全項目引き継ぎ・ファイル更新日時の撮影日時同期（ミリ秒含む）
+  - HTML 版（Edge ヘッドレス実機テスト・ローカル HTTP および `file://` 直接開きの両方）：1枚変換・複数枚一括変換・EXIF 引き継ぎ・ZIP 生成
 
 ### 途中のこと・未検証のこと
-- **未検証**：利用者の実機写真（例：`2026-12-28 10.58.07.heic`）での動作確認（公開テスト用 iPhone 11 Pro HEIC では検証済み）。
+- **未検証**：利用者の実機写真（例：`2026-12-28 10.58.07.heic`）での動作確認（公開テスト用 iPhone 11 Pro HEIC では EXE 版・HTML 版ともに検証済み）。
 - **未検証**：会社PC（HEVC 拡張機能導入済み環境）での WinRT 優先パス＋生 EXIF 移植の動作確認。
-- **未検証**：GitHub Pages 公開版（ブラウザ）での `vendor/libheif/libheif-bundle.js` 動的読み込みによる HEIC 変換確認。
+- **未検証**：GitHub Pages 本番 URL 公開後のアクセス確認（ローカル HTTP サーバー同等構成では検証済み）。
 - **未検証**：実写管屋ソフトへの取り込みによる、施工管理値・CALS リサイズ後 JPEG・HEIC 変換後 JPEG の最終確認。
-- **未送信（許可待ち）**：公開アプリのため、ふだんの置き場（`main`）への送信および OneDrive 配布先への反映は未実施。
+- **未送信（許可待ち）**：公開アプリのため、ふだんの置き場（`main`）への送信および OneDrive 配布先（`OneDrive - 株式会社　ハシックス\デスクトップ\プログラム\メタデータ編集`）への反映は未実施。
 
 ### 次にやること
 1. 自宅PCで新しい `outputs\写真メタデータ編集.exe` を開き、実際の `.heic` ファイルで「写真取込」と「一括変換」の動作を確認する。
